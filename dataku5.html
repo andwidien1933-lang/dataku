@@ -1,0 +1,559 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIAPA KAZA | Personal Website</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --blue: #42c9ff;
+    --dark: #07111f;
+    --glass: rgba(255,255,255,.07);
+}
+
+body {
+    background: var(--dark);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND */
+body::before {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: #0879d1;
+    filter: blur(180px);
+    opacity: .25;
+    top: -150px;
+    left: -150px;
+    z-index: -1;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background: #00d5ff;
+    filter: blur(180px);
+    opacity: .15;
+    bottom: -150px;
+    right: -100px;
+    z-index: -1;
+}
+
+/* NAVBAR */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(7,17,31,.8);
+    backdrop-filter: blur(15px);
+    z-index: 100;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--blue);
+    letter-spacing: 2px;
+}
+
+nav ul {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--blue);
+}
+
+/* HERO */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 120px 20px 60px;
+}
+
+.profile-img {
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--blue);
+    box-shadow: 0 0 35px rgba(66,201,255,.5);
+    animation: floating 3s ease-in-out infinite;
+    margin-bottom: 25px;
+}
+
+@keyframes floating {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.hero span {
+    color: var(--blue);
+    letter-spacing: 4px;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 7vw, 65px);
+    font-weight: 800;
+    margin: 12px 0;
+}
+
+.hero h1 strong {
+    color: var(--blue);
+}
+
+.hero p {
+    color: #a9bacb;
+    font-size: 15px;
+}
+
+.hero-btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 13px 30px;
+    background: var(--blue);
+    color: #07111f;
+    border-radius: 30px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.hero-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px var(--blue);
+}
+
+/* SECTION */
+section {
+    padding: 90px 10%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+    font-size: 32px;
+}
+
+.section-title span {
+    color: var(--blue);
+}
+
+.card {
+    background: var(--glass);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 20px;
+    padding: 30px;
+    backdrop-filter: blur(15px);
+    transition: .4s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: var(--blue);
+    box-shadow: 0 10px 35px rgba(66,201,255,.12);
+}
+
+.card h3 {
+    color: var(--blue);
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #bdc9d6;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 22px;
+}
+
+/* DATA */
+.data p {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.data b {
+    color: var(--blue);
+}
+
+/* EDUCATION */
+.education {
+    border-left: 3px solid var(--blue);
+    padding-left: 20px;
+}
+
+.education p {
+    margin-bottom: 18px;
+}
+
+/* HOBI */
+.hobby {
+    text-align: center;
+    font-size: 35px;
+}
+
+.hobby p {
+    font-size: 14px;
+    margin-top: 10px;
+    color: white;
+}
+
+/* MUSIC */
+.music-player {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 200;
+    background: rgba(10,30,50,.95);
+    border: 1px solid var(--blue);
+    padding: 13px 18px;
+    border-radius: 40px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 0 20px rgba(66,201,255,.2);
+}
+
+.music-player button {
+    background: var(--blue);
+    border: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.music-info {
+    font-size: 11px;
+    color: white;
+}
+
+.visualizer {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 20px;
+}
+
+.visualizer span {
+    width: 3px;
+    height: 5px;
+    background: var(--blue);
+    border-radius: 5px;
+}
+
+.visualizer.playing span {
+    animation: sound .5s infinite alternate;
+}
+
+.visualizer span:nth-child(2) { animation-delay: .2s; }
+.visualizer span:nth-child(3) { animation-delay: .4s; }
+.visualizer span:nth-child(4) { animation-delay: .1s; }
+
+@keyframes sound {
+    from { height: 4px; }
+    to { height: 19px; }
+}
+
+/* ANIMATION SCROLL */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: .8s;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #8295a8;
+    border-top: 1px solid rgba(255,255,255,.08);
+    font-size: 13px;
+}
+
+@media(max-width:700px) {
+    nav {
+        padding: 15px 5%;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav ul {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 75px 6%;
+    }
+
+    .profile-img {
+        width: 155px;
+        height: 155px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">KAZA.</div>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#data">Profil</a></li>
+        <li><a href="#pendidikan">Pendidikan</a></li>
+        <li><a href="#hobi">Hobi</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="home">
+    <img src="c:\Users\ThinkPad\Pictures\Camera Roll\WIN_20260523_09_26_55_Pro.jpg" class="profile-img" alt="Foto Shafka Zaki">
+
+    <span>WELCOME TO MY PERSONAL WEBSITE</span>
+
+    <h1>SIAPA <strong>KAZA?</strong></h1>
+
+    <p>Halo! Selamat datang di dunia kecil saya.</p>
+    <p>Mahasiswa Teknik Informatika | UNIKOM</p>
+
+    <a href="#tentang" class="hero-btn">KENALI SAYA</a>
+</div>
+
+<!-- ABOUT -->
+<section id="tentang" class="reveal">
+    <h2 class="section-title">Tentang <span>Saya</span></h2>
+
+    <div class="card">
+        <h3>HELLO EVERYONE!</h3>
+        <p>
+            Halo! Perkenalkan, nama saya Shafka Zaki.
+            Saya adalah mahasiswa Teknik Informatika yang
+            memiliki ketertarikan dalam bidang teknologi,
+            komputer, dan pemrograman.
+        </p>
+        <p>
+            Saya senang mempelajari hal baru, mengembangkan
+            kemampuan, mencoba berbagai pengalaman, dan
+            terus belajar untuk menjadi pribadi yang lebih baik.
+        </p>
+    </div>
+</section>
+
+<!-- DATA DIRI -->
+<section id="data" class="reveal">
+    <h2 class="section-title">Data <span>Pribadi</span></h2>
+
+    <div class="card data">
+        <p><b>Nama:</b> Shafka Zaki</p>
+        <p><b>Tempat, Tanggal Lahir:</b> Bandung, 15 November 2005</p>
+        <p><b>Jenis Kelamin:</b> Laki-laki</p>
+        <p><b>Alamat:</b> Bandung, Jawa Barat</p>
+        <p><b>Email:</b> emailkamu@gmail.com</p>
+        <p><b>Status:</b> Mahasiswa</p>
+        <p><b>Universitas:</b> UNIKOM</p>
+    </div>
+</section>
+
+<!-- PENDIDIKAN -->
+<section id="pendidikan" class="reveal">
+    <h2 class="section-title">Riwayat <span>Pendidikan</span></h2>
+
+    <div class="card education">
+        <p><b>01.</b> SD Karang Pawulang</p>
+        <p><b>02.</b> SMP Negeri 28 Bandung</p>
+        <p><b>03.</b> SMA Negeri 5 Cimahi</p>
+        <p><b>04.</b> Universitas Komputer Indonesia (UNIKOM)</p>
+    </div>
+</section>
+
+<!-- HOBI -->
+<section id="hobi" class="reveal">
+    <h2 class="section-title">Hobi dan <span>Minat</span></h2>
+
+    <div class="grid">
+        <div class="card hobby">
+            🎮
+            <p>Bermain Game</p>
+        </div>
+
+        <div class="card hobby">
+            🎧
+            <p>Mendengarkan Musik</p>
+        </div>
+
+        <div class="card hobby">
+            🏍️
+            <p>Otomotif</p>
+        </div>
+
+        <div class="card hobby">
+            💻
+            <p>Belajar Teknologi</p>
+        </div>
+    </div>
+</section>
+
+<!-- MUSIC PLAYER -->
+<div class="music-player">
+    <div>
+        <div class="music-info">MY BACKGROUND MUSIC</div>
+        <div class="visualizer" id="visualizer">
+            <span></span><span></span>
+            <span></span><span></span>
+        </div>
+    </div>
+
+    <button id="musicBtn" onclick="toggleMusic()">▶</button>
+</div>
+
+<audio id="music" loop>
+    <source src="c:\Users\ThinkPad\Documents\music.mp3.mp3" type="audio/mpeg">
+</audio>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 KAZA PERSONAL WEBSITE</p>
+    <p>Created with HTML, CSS & JavaScript</p>
+    <p>THXU UDAH MAMPIR GESSSS ❤️</p>
+</footer>
+
+<script>
+
+// MUSIC PLAYER
+const music = document.getElementById("music");
+const musicBtn = document.getElementById("musicBtn");
+const visualizer = document.getElementById("visualizer");
+
+let musicStarted = false;
+
+function playMusic() {
+    if (musicStarted) return;
+
+    music.play().then(() => {
+        musicStarted = true;
+        musicBtn.innerHTML = "❚❚";
+        visualizer.classList.add("playing");
+    }).catch(error => {
+        console.log("Menunggu interaksi pengunjung untuk memutar musik.");
+    });
+}
+
+// Coba autoplay saat website dibuka
+window.addEventListener("load", () => {
+    playMusic();
+});
+
+// Jika autoplay diblokir, musik berjalan saat pengunjung berinteraksi
+["click", "touchstart", "keydown"].forEach(event => {
+    document.addEventListener(event, playMusic, { once: true });
+});
+
+// Tombol Play dan Pause
+function toggleMusic() {
+    if (music.paused) {
+        music.play().then(() => {
+            musicStarted = true;
+            musicBtn.innerHTML = "❚❚";
+            visualizer.classList.add("playing");
+        });
+    } else {
+        music.pause();
+        musicBtn.innerHTML = "▶";
+        visualizer.classList.remove("playing");
+    }
+}
+
+// Update tampilan jika musik selesai atau dihentikan
+music.addEventListener("pause", () => {
+    musicBtn.innerHTML = "▶";
+    visualizer.classList.remove("playing");
+});
+
+// SCROLL ANIMATION
+function reveal() {
+    const elements = document.querySelectorAll(".reveal");
+
+    elements.forEach(element => {
+        const windowHeight = window.innerHeight;
+        const elementTop = element.getBoundingClientRect().top;
+
+        if (elementTop < windowHeight - 100) {
+            element.classList.add("active");
+        }
+    });
+}
+
+window.addEventListener("scroll", reveal);
+reveal();
+
+// GREETING
+window.addEventListener("load", () => {
+    setTimeout(() => {
+        alert("HALLOOO! WELCOME TO KAZA WEBSITE 😎");
+    }, 700);
+});
+
+</script>
+
+</body>
+</html>
